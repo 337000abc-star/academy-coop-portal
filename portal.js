@@ -13,14 +13,23 @@ export function resolveAppsScript(value) {
 function setupPortal() {
   const parameters = new URLSearchParams(location.hash.slice(1));
   const official = resolveAppsScript(parameters.get('site'));
-  if (!official) return;
+  const entrances = document.getElementById('entrances');
   for (const role of ['student','staff']) {
+    const link = document.getElementById(role);
+    if (!official) {
+      link.removeAttribute('href');
+      continue;
+    }
     const destination = new URL(official);
     destination.searchParams.set('portal',role);
-    document.getElementById(role).href = destination.href;
+    link.href = destination.href;
   }
-  document.getElementById('entrances').hidden = false;
-  document.getElementById('instructions').textContent = '系統會在 Google Apps Script 開啟，請依單位授權登入。';
+  entrances.hidden = !official;
+  document.getElementById('instructions').textContent = official ?
+    '系統會在 Google Apps Script 開啟，請依單位授權登入。' : '請開啟承辦員提供的正式入口捷徑，以進入內部系統。';
 }
 
-if (typeof document !== 'undefined') setupPortal();
+if (typeof document !== 'undefined') {
+  setupPortal();
+  window.addEventListener('hashchange',setupPortal);
+}
