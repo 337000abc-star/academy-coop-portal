@@ -759,6 +759,34 @@ body:has(.student-workspace) {
   padding: clamp(16px,3vw,27px);
 }
 
+.student-workspace .student-stage.stage-directed {
+  background: #edf7ff;
+  border-color: #b1d0ed;
+  border-left-color: #245b9b;
+  animation: student-stage-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes student-stage-pulse {
+  50% {
+    background-color: #dceeff;
+    border-color: #7daedc;
+    border-left-color: #245b9b;
+    box-shadow: 0 0 0 3px #4e8bc42b, var(--shadow);
+  }
+}
+
+body:has(#connection.offline) .student-stage.stage-directed {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-workspace .student-stage.stage-directed {
+    background-color: #e2f1ff;
+    border-color: #89b4de;
+    border-left-color: #245b9b;
+  }
+}
+
 .student-workspace .student-stage[data-state="waiting"] {
   background: linear-gradient(135deg,#fff8e9,#fffdfa);
   border-left-color: #bb7924;
